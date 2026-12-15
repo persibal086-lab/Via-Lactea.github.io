@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Via-Lactea</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <video class="background-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+        <source src="videos/Galaxia2.mp4" type="video/mp4">
+    </video>
+    <div class="rain-effect" aria-hidden="true"></div>
+    <main class="home" id="home-content">
+        <h1>Via-Lactea</h1>
+        <div class="buttons">
+            <a class="button" href="mensajes.html">Mensajes de amor</a>
+            <a class="button" href="mini-juegos.html">Mini juegos</a>
+            <a class="button" href="inspiracion.html">Inspiración de la página</a>
+        </div>
+        <div class="extra-button-wrap">
+            <button class="button extra-button" id="extra-button" type="button">Extra</button>
+        </div>
+        <nav class="extra-folders" id="extra-folders" aria-label="Secciones extra" hidden>
+            <a class="folder" href="bibliografia.html" target="extra-frame">
+                <span class="folder-icon" aria-hidden="true">📁</span>
+                <h2>Bibliografía</h2>
+            </a>
+            <a class="folder" href="mi-vida.html" target="extra-frame">
+                <span class="folder-icon" aria-hidden="true">📁</span>
+                <h2>Mi vida</h2>
+            </a>
+            <a class="folder" href="como-eres-para-mi.html" target="extra-frame">
+                <span class="folder-icon" aria-hidden="true">📁</span>
+                <h2>Cómo eres para mí</h2>
+            </a>
+        </nav>
+    </main>
+    <iframe id="extra-frame" name="extra-frame" title="Sección Extra" hidden></iframe>
+    <audio id="background-music" preload="none" aria-label="Green Day - Boulevard of Broken Dreams">
+        <source src="musicas/Green Day - Boulevard Of Broken Dreams [Official Music Video] [4K Upgrade] - Green Day.mp3" type="audio/mpeg">
+    </audio>
+    <dialog class="password-dialog" id="extra-dialog" aria-labelledby="extra-dialog-title">
+        <form id="extra-form">
+            <h2 id="extra-dialog-title">Acceso a Extra</h2>
+            <label for="extra-password">Escribe la contraseña para continuar</label>
+            <input id="extra-password" name="password" type="password" autocomplete="off" required autofocus>
+            <p class="password-status" id="password-status" role="status" aria-live="polite"></p>
+            <div class="dialog-actions">
+                <button class="button" type="button" id="cancel-extra">Cancelar</button>
+                <button class="button" type="submit">Entrar</button>
+            </div>
+        </form>
+    </dialog>
+    <script>
+        (() => {
+            const extraButton = document.getElementById("extra-button");
+            const extraDialog = document.getElementById("extra-dialog");
+            const extraForm = document.getElementById("extra-form");
+            const extraPassword = document.getElementById("extra-password");
+            const passwordStatus = document.getElementById("password-status");
+            const extraFolders = document.getElementById("extra-folders");
+
+            extraButton.addEventListener("click", () => {
+                extraForm.reset();
+                passwordStatus.textContent = "";
+                extraDialog.showModal();
+                extraPassword.focus();
+            });
+
+            document.getElementById("cancel-extra").addEventListener("click", () => {
+                extraDialog.close();
+            });
+
+            extraForm.addEventListener("submit", (event) => {
+                event.preventDefault();
+                const password = extraPassword.value.trim().toLocaleLowerCase("es");
+                const validPasswords = ["boulevard", "el libro de la vida", "pecosita"];
+
+                if (!validPasswords.includes(password)) {
+                    passwordStatus.textContent = "La contraseña no es correcta. Inténtalo de nuevo.";
+                    extraPassword.select();
+                    return;
+                }
+
+                extraDialog.close();
+                sessionStorage.setItem("via-lactea-extra-access", "granted");
+                extraFolders.hidden = false;
+                extraFolders.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            });
+        })();
+    </script>
+    <script src="background-music.js" defer></script>
+    <script src="extra-navigation.js" defer></script>
+</body>
+</html>

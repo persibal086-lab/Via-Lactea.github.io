@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspiración de la página | Via-Lactea</title>
+    <link rel="stylesheet" href="inspiracion.css">
+</head>
+<body>
+    <video class="background-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+        <source src="videos/Galaxia.mp4" type="video/mp4">
+    </video>
+    <div class="rain-effect" aria-hidden="true"></div>
+    <main>
+        <h1>Para Mi Hermosa Karen</h1>
+        <div class="love-music-control">
+            <button class="love-music-button" id="love-music-toggle" type="button" aria-pressed="false">♫ Música de mi amor</button>
+            <p class="love-music-status" id="love-music-status" role="status" aria-live="polite">Pulsa para escuchar la canción en bucle.</p>
+        </div>
+        <article class="love-letter" aria-label="Carta para Karen">
+            <p>A veces pienso que eres una mezcla hermosa de muchas cosas que parecen opuestas. Te gustan los colores oscuros, pero también los paisajes blancos. Disfrutas la soledad cuando la eliges, pero valoras un abrazo dado sin motivo. Tienes orgullo, pero también un corazón increíblemente amoroso y sensible. Y quizá es justamente esa combinación la que te hace tan especial para mí.</p>
+
+            <p>Me encanta que ames a los animales, aunque yo no tanto; que tengas un corazón tan tierno y que sigas conservando esa parte infantil que te hace disfrutar de las películas para niños y de las cosas lindas de la vida. Me encanta que seas amable, incluso cuando no eres muy sociable, y que me des mimos, abrazos y cariño.</p>
+
+            <p>Sé que las alturas te asustan, que los insectos te dan pánico y que el vacío puede inquietarte. Pero también sé que eres más valiente de lo que crees. La valentía no consiste en no tener miedo, sino en seguir adelante a pesar de él. Además, yo puedo con los bichitos, jsjsjsjs.</p>
+
+            <p>Me encanta cada parte de ti. Amo tus momentos alegres, llenos de risas, y créeme que son muchos. Me duele cuando te sientes mal o estás triste, pero allí estoy yo para apoyarte. Me encanta que me ames tal como soy, incluso con lo extraño que soy, mis gustos y todo lo demás.</p>
+
+            <p class="letter-signoff">Así eres tú; así te amo yo.</p>
+
+            <p class="letter-closing">Hermosa en tu forma de sentir. Hermosa en tu forma de amar. Hermosa incluso en tus miedos. Y, sobre todo, hermosa por ser exactamente quien eres. 💙✨</p>
+        </article>
+    </main>
+    <img class="corner-decoration corner-decoration-lion" src="decoracion/leon.png" alt="" aria-hidden="true">
+    <img class="corner-decoration corner-decoration-books" src="decoracion/libros.png" alt="" aria-hidden="true">
+    <audio id="love-music" loop preload="none" aria-label="Te amo y más">
+        <source src="musicas/El Libro De La Vida - Te Amo Y Más (By Diego Luna) (Letra) - Lyrx Music.mp3" type="audio/mpeg">
+    </audio>
+    <script>
+        (() => {
+            const music = document.getElementById("love-music");
+            const toggle = document.getElementById("love-music-toggle");
+            const status = document.getElementById("love-music-status");
+
+            toggle.addEventListener("click", async () => {
+                if (music.paused) {
+                    try {
+                        await music.play();
+                    } catch (error) {
+                        status.textContent = "No se pudo reproducir la música. Comprueba que el archivo esté disponible e inténtalo de nuevo.";
+                        console.error("No se pudo reproducir Te Amo y Más:", error);
+                    }
+                    return;
+                }
+
+                music.pause();
+            });
+
+            music.addEventListener("play", () => {
+                toggle.textContent = "♫ Pausar música";
+                toggle.setAttribute("aria-pressed", "true");
+                status.textContent = "Te Amo y Más está sonando en bucle.";
+            });
+
+            music.addEventListener("pause", () => {
+                toggle.textContent = "♫ Música de mi amor";
+                toggle.setAttribute("aria-pressed", "false");
+                status.textContent = "La música está en pausa.";
+            });
+
+            music.addEventListener("error", () => {
+                status.textContent = "No se pudo cargar la música. Comprueba que el archivo esté disponible.";
+            });
+        })();
+    </script>
+</body>
+</html>

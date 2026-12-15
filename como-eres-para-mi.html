@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cómo eres para mí | Via-Lactea</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        if (sessionStorage.getItem("via-lactea-extra-access") !== "granted") {
+            window.location.replace("index.html");
+        }
+    </script>
+</head>
+<body>
+    <video class="background-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+        <source src="videos/Galaxia2.mp4" type="video/mp4">
+    </video>
+    <div class="rain-effect" aria-hidden="true"></div>
+    <div class="extra-photo-wall" id="extra-photo-wall" aria-hidden="true"></div>
+    <main class="home extra-page">
+        <a class="button" href="index.html" data-home-link>← Volver al inicio</a>
+        <h1>Cómo eres para mí</h1>
+        <article class="personal-message" aria-labelledby="star-title">
+            <h2 id="star-title">Una estrella fugaz</h2>
+            <p>Karen, para mí eres como una estrella fugaz en mi vida, no solo por lo rápido que llegaste, sino también por lo profundo que entraste en mi mente y mi corazón. No hay un solo día en el que no estés en mi cabeza, que anhela estar a tu lado, o en mi corazón, que anhela tenerte como mi esposa. Jsjsjsjs, tenía que decirlo, mi amor precioso. Te amo. Nada cambiará eso.</p>
+        </article>
+        <audio id="background-music" preload="none" aria-label="Green Day - Boulevard of Broken Dreams">
+            <source src="musicas/Green Day - Boulevard Of Broken Dreams [Official Music Video] [4K Upgrade] - Green Day.mp3" type="audio/mpeg">
+        </audio>
+    </main>
+    <script src="background-music.js" defer></script>
+    <script src="extra-navigation.js" defer></script>
+    <script src="extra-photo-wall.js" defer></script>
+</body>
+</html>

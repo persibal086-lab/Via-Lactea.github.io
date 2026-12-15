@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08051b">
+    <title>Mini juegos | Via-Lactea</title>
+    <link rel="stylesheet" href="mini-juegos.css">
+</head>
+<body>
+    <video class="background-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+        <source src="videos/Flor de loto 2.mp4" type="video/mp4">
+    </video>
+    <main class="game-page">
+        <a class="back-link" href="index.html">← Volver al inicio</a>
+        <header class="game-header">
+            <p class="eyebrow">MINI JUEGO</p>
+            <h1>Mini juegos</h1>
+            <p class="intro">Elige una aventura y ayuda a los personajes a reunirse con alguien especial.</p>
+        </header>
+
+        <section class="music-bar" aria-label="Música de fondo">
+            <p class="music-status" id="music-status" role="status">La música empieza al jugar y se repite en bucle.</p>
+            <button class="music-button" id="music-toggle" type="button" aria-pressed="true">♫ Música activada</button>
+        </section>
+
+        <section class="game-picker" id="game-picker" aria-label="Elige un mini juego">
+            <button class="game-choice" type="button" data-game="runner">
+                <span class="choice-icon" aria-hidden="true">🏃</span>
+                <span class="choice-title">Esquiva las rocas</span>
+                <span class="choice-description">Corre por el campo y cambia de carril para evitar las rocas.</span>
+                <span class="choice-action">Jugar →</span>
+            </button>
+            <button class="game-choice" type="button" data-game="memory">
+                <span class="choice-icon" aria-hidden="true">💌</span>
+                <span class="choice-title">Parejas del corazón</span>
+                <span class="choice-description">Encuentra las seis parejas de cartas para reunir a los personajes.</span>
+                <span class="choice-action">Jugar →</span>
+            </button>
+            <button class="game-choice" type="button" data-game="hearts">
+                <span class="choice-icon" aria-hidden="true">💖</span>
+                <span class="choice-title">Serpiente de corazones</span>
+                <span class="choice-description">Come corazones para crecer y evita chocar contra los bordes o contigo misma.</span>
+                <span class="choice-action">Jugar →</span>
+            </button>
+        </section>
+
+        <section class="game-panel" id="runner-panel" aria-label="Juego Esquiva las rocas" hidden>
+            <div class="panel-heading">
+                <div>
+                    <h2>Esquiva las rocas</h2>
+                    <p>Cambia de carril para evitar los obstáculos y llegar a 1500 puntos.</p>
+                </div>
+                <button class="menu-button" type="button" data-menu>← Elegir juego</button>
+            </div>
+            <section class="game-card">
+                <div class="game-hud">
+                    <span>Puntos <strong id="score">0</strong></span>
+                    <span class="best-score">Récord <strong id="best-score">0</strong></span>
+                </div>
+                <div class="game-frame">
+                    <canvas id="game-canvas" aria-label="Stickman corriendo por un camino y esquivando rocas"></canvas>
+                    <div class="game-overlay" id="game-overlay">
+                        <div class="overlay-content">
+                            <span class="overlay-icon" aria-hidden="true">✦</span>
+                            <h2 id="overlay-title">¿Listo para correr?</h2>
+                            <p id="overlay-message">Muévete entre los carriles y evita las rocas.</p>
+                            <button class="start-button" id="start-button" type="button">¡Jugar!</button>
+                            <button class="menu-button overlay-menu-button" type="button" data-menu>← Elegir otro juego</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-controls">
+                    <p class="keyboard-hint">Usa <kbd>←</kbd> <kbd>→</kbd> o <kbd>A</kbd> <kbd>D</kbd> para moverte</p>
+                    <div class="touch-controls" aria-label="Controles del juego">
+                        <button class="move-button" id="left-button" type="button" aria-label="Mover a la izquierda">←</button>
+                        <button class="move-button" id="right-button" type="button" aria-label="Mover a la derecha">→</button>
+                    </div>
+                </div>
+            </section>
+            <p class="game-tip">Esquiva las rocas y llega a 1500 puntos para descubrir la sorpresa.</p>
+        </section>
+
+        <section class="game-panel" id="memory-panel" aria-label="Juego Parejas del corazón" hidden>
+            <div class="panel-heading">
+                <div>
+                    <h2>Parejas del corazón</h2>
+                    <p>Encuentra todas las parejas para que dos personajes especiales puedan reunirse.</p>
+                </div>
+                <button class="menu-button" type="button" data-menu>← Elegir juego</button>
+            </div>
+            <section class="game-card">
+                <div class="game-hud">
+                    <span>Intentos <strong id="memory-turns">0</strong></span>
+                    <span>Parejas <strong id="memory-matches">0 / 6</strong></span>
+                </div>
+                <div class="memory-grid" id="memory-grid" aria-label="Cartas de memoria"></div>
+                <div class="game-controls">
+                    <p class="keyboard-hint" id="memory-status" role="status" aria-live="polite">Encuentra las seis parejas de corazones.</p>
+                    <button class="start-button small-start" id="memory-restart" type="button">Reiniciar</button>
+                </div>
+            </section>
+        </section>
+
+        <section class="game-panel" id="hearts-panel" aria-label="Juego Serpiente de corazones" hidden>
+            <div class="panel-heading">
+                <div>
+                    <h2>Serpiente de corazones</h2>
+                    <p>Come corazones para crecer. Si chocas contra un borde o contigo misma, termina la partida.</p>
+                </div>
+                <button class="menu-button" type="button" data-menu>← Elegir juego</button>
+            </div>
+            <section class="game-card">
+                <div class="game-hud">
+                    <span>Corazones <strong id="hearts-score">0</strong></span>
+                    <span>Estado <strong id="hearts-time">Preparada</strong></span>
+                </div>
+                <div class="snake-game" id="hearts-game" tabindex="0" role="application" aria-label="Juego de serpiente: usa las flechas o WASD para comer corazones y evita los bordes y tu cuerpo">
+                    <canvas id="snake-canvas" aria-label="La serpiente recoge corazones en una cuadrícula"></canvas>
+                </div>
+                <div class="game-controls">
+                    <p class="keyboard-hint" id="hearts-status" role="status" aria-live="polite">Usa las flechas o WASD para dirigir la serpiente.</p>
+                    <div class="snake-controls" aria-label="Controles del juego">
+                        <button class="move-button" id="snake-up" type="button" aria-label="Mover hacia arriba">↑</button>
+                        <button class="move-button" id="snake-left" type="button" aria-label="Mover a la izquierda">←</button>
+                        <button class="move-button" id="snake-down" type="button" aria-label="Mover hacia abajo">↓</button>
+                        <button class="move-button" id="snake-right" type="button" aria-label="Mover a la derecha">→</button>
+                    </div>
+                </div>
+                <div class="hearts-actions">
+                    <button class="start-button small-start" id="hearts-start" type="button">Empezar</button>
+                    <button class="menu-button" type="button" data-menu>← Elegir juego</button>
+                </div>
+            </section>
+        </section>
+
+        <section class="reunion-overlay" id="reunion-overlay" aria-labelledby="reunion-title" hidden>
+            <div class="reunion-card">
+                <p class="eyebrow">UN ENCUENTRO ESPECIAL</p>
+                <h2 id="reunion-title">¡Se encontraron!</h2>
+                <svg class="snake-victory-scene" viewBox="0 0 320 180" role="img" aria-label="Dos serpientes enamoradas se encuentran bajo un corazón">
+                    <path class="snake-victory-ground" d="M25 153 Q160 126 295 153"/>
+                    <path class="snake-victory-body snake-victory-body-one" d="M57 145 C45 119 66 103 91 119 C112 132 94 151 78 139 C61 126 78 105 112 116 C131 122 138 139 147 142"/>
+                    <path class="snake-victory-body snake-victory-body-two" d="M263 145 C275 119 254 103 229 119 C208 132 226 151 242 139 C259 126 242 105 208 116 C189 122 182 139 173 142"/>
+                    <circle class="snake-victory-head snake-victory-head-one" cx="147" cy="142" r="13"/>
+                    <circle class="snake-victory-head snake-victory-head-two" cx="173" cy="142" r="13"/>
+                    <circle class="snake-victory-eye" cx="151" cy="138" r="2.2"/>
+                    <circle class="snake-victory-eye" cx="169" cy="138" r="2.2"/>
+                    <path class="snake-victory-smile" d="M150 147q4 4 8 0m4 0q4 4 8 0"/>
+                    <path class="snake-victory-heart" d="M160 53 C143 35 123 55 160 83 C197 55 177 35 160 53Z"/>
+                    <path class="snake-victory-heart little-heart" d="M111 73 C103 65 94 74 111 86 C128 74 119 65 111 73Z"/>
+                    <path class="snake-victory-heart little-heart" d="M209 73 C201 65 192 74 209 86 C226 74 217 65 209 73Z"/>
+                </svg>
+                <svg class="reunion-scene" viewBox="0 0 320 180" role="img" aria-label="Dos personajes se encuentran en un jardín y se toman de la mano">
+                    <path class="reunion-ground" d="M25 153 Q160 126 295 153"/>
+                    <path class="reunion-heart" d="M160 53 C143 35 123 55 160 83 C197 55 177 35 160 53Z"/>
+                    <path class="reunion-heart little-heart" d="M110 76 C102 68 93 77 110 89 C127 77 118 68 110 76Z"/>
+                    <path class="reunion-heart little-heart" d="M210 76 C202 68 193 77 210 89 C227 77 218 68 210 76Z"/>
+                    <circle class="reunion-head" cx="117" cy="94" r="13"/>
+                    <path class="reunion-person reunion-person-one" d="M117 108 L117 139 M117 117 L133 129 L151 124 M117 139 L105 157 M117 139 L129 157"/>
+                    <circle class="reunion-head reunion-head-two" cx="203" cy="94" r="13"/>
+                    <path class="reunion-person reunion-person-two" d="M203 108 L203 139 M203 117 L187 129 L169 124 M203 139 L191 157 M203 139 L215 157"/>
+                    <path class="reunion-sparkle" d="M76 111v12m-6-6h12m150-10v12m-6-6h12"/>
+                </svg>
+                <canvas class="runner-victory-scene" id="runner-victory-scene" width="800" height="450" role="img" aria-label="Artemis y la princesa Karen juntos frente a un castillo"></canvas>
+                <p id="reunion-message">Después de la aventura, al fin se reencontraron.</p>
+                <div class="reunion-actions">
+                    <button class="start-button" id="reunion-replay" type="button">Jugar otra vez</button>
+                    <button class="menu-button" id="reunion-menu" type="button">Elegir otro juego</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <audio id="background-music" src="musicas/Meant-to-be.mp3" preload="auto"></audio>
+    <script>
+        (() => {
+            const canvas = document.getElementById("game-canvas");
+            const ctx = canvas.getContext("2d");
+            const music = document.getElementById("background-music");
+            const musicToggle = document.getElementById("music-toggle");
+            const musicStatus = document.getElementById("music-status");
+            const overlay = document.getElementById("game-overlay");
+            const startButton = document.getElementById("start-button");
+            const scoreLabel = document.getElementById("score");
+            const bestScoreLabel = document.getElementById("best-score");
+            const overlayTitle = document.getElementById("overlay-title");
+            const overlayMessage = document.getElementById("overlay-message");
+            const picker = document.getElementById("game-picker");
+            const runnerPanel = document.getElementById("runner-panel");
+            const memoryPanel = document.getElementById("memory-panel");
+            const heartsPanel = document.getElementById("hearts-panel");
+            const reunionOverlay = document.getElementById("reunion-overlay");
+            const reunionTitle = document.getElementById("reunion-title");
+            const reunionCard = reunionOverlay.querySelector(".reunion-card");
+            const reunionMessage = document.getElementById("reunion-message");
+            const runnerVictoryCanvas = document.getElementById("runner-victory-scene");
+            const runnerVictoryCtx = runnerVictoryCanvas.getContext("2d");
+            const charactersImage = new Image();
+            const memoryGrid = document.getElementById("memory-grid");
+            const memoryStatus = document.getElementById("memory-status");
+            const heartsGame = document.getElementById("hearts-game");
+            const snakeCanvas = document.getElementById("snake-canvas");
+            const snakeCtx = snakeCanvas.getContext("2d");
+            const width = 800;
+            const height = 450;
+            const winningScore = 1500;
+            const snakeCellSize = 25;
+            const snakeColumns = width / snakeCellSize;
+            const snakeRows = height / snakeCellSize;
+            const snakeStep = 125;
+            const snakeVictoryTarget = 40;
+            const lanes = [305, 400, 495];
+            const playerY = 350;
+            const bestScoreKey = "via-lactea-rock-runner-best";
+            let state = "ready";
+            let activeGame = null;
+            let score = 0;
+            let bestScore = Number(localStorage.getItem(bestScoreKey)) || 0;
+            let playerLane = 1;
+            let playerX = lanes[playerLane];
+            let obstacles = [];
+            let spawnTimer = 0;
+            let elapsed = 0;
+            let lastTime = 0;
+            let animationFrame;
+            let memoryCards = [];
+            let memoryPicks = [];
+            let memoryMatches = 0;
+            let memoryTurns = 0;
+            let memoryLocked = false;
+            let memoryTimeout;
+            let snakeRunning = false;
+            let heartsCount = 0;
+            let snake = [];
+            let snakeFood = null;
+            let snakeDirection = { x: 1, y: 0 };
+            let nextSnakeDirection = { x: 1, y: 0 };
+            let snakeAccumulator = 0;
+            let snakeLastTime = 0;
+            let snakeAnimationFrame;
+
+            charactersImage.onload = () => {
+                draw();
+                if (reunionCard.classList.contains("is-runner-victory")) drawRunnerVictoryScene();
+            };
+            charactersImage.onerror = () => {
+                console.error("No se pudo cargar la imagen de los personajes:", charactersImage.src);
+            };
+            charactersImage.src = "Personajes/Designer.png";
+
+            const panels = {
+                runner: runnerPanel,
+                memory: memoryPanel,
+                hearts: heartsPanel
+            };
+            const musicPlaylist = [
+                "musicas/Meant-to-be.mp3",
+                "musicas/Gravity Falls - Weirdmageddon Opening Theme Song - HD - TheMysteryofGF.mp3",
+                "musicas/Nino Bravo - Un Beso Y Una Flor (Letra_Lyrics)  al partir un beso y una flor - sweetblue. (1080p, h264) (1).mp4"
+            ];
+            let currentTrackIndex = 0;
+
+            bestScoreLabel.textContent = `${bestScore}`;
+
+            function startMusic() {
+                if (!music.paused) return;
+                music.play().then(() => {
+                    musicStatus.textContent = music.muted
+                        ? "Música silenciada."
+                        : "La lista de música está sonando en bucle.";
+                }).catch(() => {
+                    musicStatus.textContent = "No se pudo reproducir la música. Revisa que los archivos estén disponibles.";
+                });
+            }
+
+            function showReunion(message, victoryScene = "reunion") {
+                reunionMessage.textContent = message;
+                reunionTitle.textContent = victoryScene === "snake"
+                    ? "¡La serpiente encontró el amor!"
+                    : victoryScene === "runner"
+                        ? "¡Artemis encontró a la princesa Karen!"
+                        : "¡Se encontraron!";
+                reunionCard.classList.toggle("is-snake-victory", victoryScene === "snake");
+                reunionCard.classList.toggle("is-runner-victory", victoryScene === "runner");
+                if (victoryScene === "runner") drawRunnerVictoryScene();
+                reunionOverlay.hidden = false;
+                document.getElementById("reunion-replay").focus();
+            }
+
+            function openGame(game) {
+                activeGame = game;
+                picker.hidden = true;
+                reunionOverlay.hidden = true;
+                for (const [name, panel] of Object.entries(panels)) {
+                    panel.hidden = name !== game;
+                }
+
+                if (game === "runner") {
+                    state = "ready";
+                    overlayTitle.textContent = "¿Listo para correr?";
+                    overlayMessage.textContent = "Muévete entre los carriles y evita las rocas.";
+                    startButton.textContent = "¡Jugar!";
+                    overlay.classList.remove("is-victory", "is-hidden");
+                    resizeCanvas();
+                } else if (game === "memory") {
+                    startMemory();
+                } else {
+                    cancelAnimationFrame(snakeAnimationFrame);
+                    snakeRunning = false;
+                    document.getElementById("hearts-start").textContent = "Empezar";
+                    document.getElementById("hearts-status").textContent = "Usa las flechas o WASD para dirigir la serpiente.";
+                    document.getElementById("hearts-score").textContent = "0";
+                    document.getElementById("hearts-time").textContent = "Preparada";
+                    resetSnake();
+                    resizeSnakeCanvas();
+                    heartsGame.focus();
+                }
+            }
+
+            function returnToMenu() {
+                cancelAnimationFrame(animationFrame);
+                cancelAnimationFrame(snakeAnimationFrame);
+                clearTimeout(memoryTimeout);
+                snakeRunning = false;
+                picker.hidden = false;
+                reunionOverlay.hidden = true;
+                for (const panel of Object.values(panels)) panel.hidden = true;
+                activeGame = null;
+                if (state !== "won") state = "ready";
+            }
+
+            function replayActiveGame() {
+                reunionOverlay.hidden = true;
+                if (activeGame === "runner") startGame();
+                if (activeGame === "memory") startMemory();
+                if (activeGame === "hearts") startSnake();
+            }
+
+            function startMemory() {
+                clearTimeout(memoryTimeout);
+                memoryPicks = [];
+                memoryMatches = 0;
+                memoryTurns = 0;
+                memoryLocked = false;
+                document.getElementById("memory-turns").textContent = "0";
+                document.getElementById("memory-matches").textContent = "0 / 6";
+                memoryStatus.textContent = "Encuentra las seis parejas de corazones.";
+                const symbols = ["💌", "💐", "🌟", "🦋", "🌙", "🌷"];
+                memoryCards = [...symbols, ...symbols]
+                    .map((symbol) => ({ symbol }));
+                for (let index = memoryCards.length - 1; index > 0; index -= 1) {
+                    const otherIndex = Math.floor(Math.random() * (index + 1));
+                    [memoryCards[index], memoryCards[otherIndex]] = [memoryCards[otherIndex], memoryCards[index]];
+                }
+                memoryGrid.replaceChildren();
+
+                memoryCards.forEach((card, index) => {
+                    const button = document.createElement("button");
+                    button.className = "memory-card";
+                    button.type = "button";
+                    button.textContent = "?";
+                    button.setAttribute("aria-label", `Carta ${index + 1}, oculta`);
+                    button.dataset.index = String(index);
+                    button.addEventListener("click", () => revealMemoryCard(index, button));
+                    memoryGrid.append(button);
+                });
+                startMusic();
+            }
+
+            function revealMemoryCard(index, button) {
+                if (memoryLocked || button.disabled || button.classList.contains("is-revealed")) return;
+                button.textContent = memoryCards[index].symbol;
+                button.classList.add("is-revealed");
+                button.setAttribute("aria-label", `Carta: ${memoryCards[index].symbol}`);
+                memoryPicks.push({ index, button });
+                if (memoryPicks.length < 2) return;
+
+                memoryTurns += 1;
+                document.getElementById("memory-turns").textContent = String(memoryTurns);
+                const [first, second] = memoryPicks;
+                if (memoryCards[first.index].symbol === memoryCards[second.index].symbol) {
+                    first.button.classList.add("is-matched");
+                    second.button.classList.add("is-matched");
+                    first.button.disabled = true;
+                    second.button.disabled = true;
+                    memoryMatches += 1;
+                    document.getElementById("memory-matches").textContent = `${memoryMatches} / 6`;
+                    memoryPicks = [];
+                    if (memoryMatches === 6) {
+                        memoryStatus.textContent = "¡Encontraste todas las parejas!";
+                        memoryTimeout = setTimeout(() => {
+                            if (activeGame === "memory") {
+                                showReunion("Con todas las parejas reunidas, estos dos personajes por fin se encontraron con sus amores platónicos.");
+                            }
+                        }, 500);
+                    }
+                    return;
+                }
+
+                memoryLocked = true;
+                memoryTimeout = setTimeout(() => {
+                    for (const pick of memoryPicks) {
+                        pick.button.textContent = "?";
+                        pick.button.classList.remove("is-revealed");
+                        pick.button.setAttribute("aria-label", `Carta ${pick.index + 1}, oculta`);
+                    }
+                    memoryPicks = [];
+                    memoryLocked = false;
+                }, 800);
+            }
+
+            function resizeSnakeCanvas() {
+                const pixelRatio = window.devicePixelRatio || 1;
+                const bounds = snakeCanvas.getBoundingClientRect();
+                snakeCanvas.width = Math.round(bounds.width * pixelRatio);
+                snakeCanvas.height = Math.round(bounds.width * (height / width) * pixelRatio);
+                snakeCtx.setTransform(snakeCanvas.width / width, 0, 0, snakeCanvas.height / height, 0, 0);
+                drawSnake();
+            }
+
+            function resetSnake() {
+                snake = [
+                    { x: 16, y: 9 },
+                    { x: 15, y: 9 },
+                    { x: 14, y: 9 }
+                ];
+                snakeDirection = { x: 1, y: 0 };
+                nextSnakeDirection = { x: 1, y: 0 };
+                snakeFood = { x: 22, y: 9 };
+                heartsCount = 0;
+                drawSnake();
+            }
+
+            function drawSnakeHeart(x, y) {
+                snakeCtx.save();
+                snakeCtx.translate(x * snakeCellSize + snakeCellSize / 2, y * snakeCellSize + snakeCellSize / 2);
+                snakeCtx.scale(0.55, 0.55);
+                snakeCtx.fillStyle = "#ff5fae";
+                snakeCtx.beginPath();
+                snakeCtx.moveTo(0, 8);
+                snakeCtx.bezierCurveTo(-20, -5, -10, -18, 0, -9);
+                snakeCtx.bezierCurveTo(10, -18, 20, -5, 0, 8);
+                snakeCtx.fill();
+                snakeCtx.restore();
+            }
+
+            function drawSnake() {
+                if (!snakeCtx || !snakeCanvas.width || !snakeCanvas.height) return;
+                snakeCtx.fillStyle = "#102b3b";
+                snakeCtx.fillRect(0, 0, width, height);
+                snakeCtx.strokeStyle = "rgb(184 255 207 / 9%)";
+                snakeCtx.lineWidth = 1;
+                for (let x = 0; x <= width; x += snakeCellSize) {
+                    snakeCtx.beginPath();
+                    snakeCtx.moveTo(x, 0);
+                    snakeCtx.lineTo(x, height);
+                    snakeCtx.stroke();
+                }
+                for (let y = 0; y <= height; y += snakeCellSize) {
+                    snakeCtx.beginPath();
+                    snakeCtx.moveTo(0, y);
+                    snakeCtx.lineTo(width, y);
+                    snakeCtx.stroke();
+                }
+
+                if (snakeFood) drawSnakeHeart(snakeFood.x, snakeFood.y);
+                snake.forEach((segment, index) => {
+                    if (index === 0) return;
+                    const inset = 2;
+                    snakeCtx.fillStyle = index % 2 === 0 ? "#53c985" : "#62d69b";
+                    snakeCtx.beginPath();
+                    snakeCtx.roundRect(
+                        segment.x * snakeCellSize + inset,
+                        segment.y * snakeCellSize + inset,
+                        snakeCellSize - inset * 2,
+                        snakeCellSize - inset * 2,
+                        7
+                    );
+                    snakeCtx.fill();
+                });
+
+                const head = snake[0];
+                if (head) {
+                    const centerX = head.x * snakeCellSize + snakeCellSize / 2;
+                    const centerY = head.y * snakeCellSize + snakeCellSize / 2;
+                    snakeCtx.fillStyle = "#b8ffcf";
+                    snakeCtx.beginPath();
+                    snakeCtx.roundRect(
+                        head.x * snakeCellSize + 1,
+                        head.y * snakeCellSize + 1,
+                        snakeCellSize - 2,
+                        snakeCellSize - 2,
+                        9
+                    );
+                    snakeCtx.fill();
+
+                    const eyeForward = 3;
+                    const eyeSide = 5;
+                    const eyes = [
+                        {
+                            x: centerX + snakeDirection.x * eyeForward - snakeDirection.y * eyeSide,
+                            y: centerY + snakeDirection.y * eyeForward + snakeDirection.x * eyeSide
+                        },
+                        {
+                            x: centerX + snakeDirection.x * eyeForward + snakeDirection.y * eyeSide,
+                            y: centerY + snakeDirection.y * eyeForward - snakeDirection.x * eyeSide
+                        }
+                    ];
+                    for (const eye of eyes) {
+                        snakeCtx.fillStyle = "#fff";
+                        snakeCtx.beginPath();
+                        snakeCtx.arc(eye.x, eye.y, 3.2, 0, Math.PI * 2);
+                        snakeCtx.fill();
+                        snakeCtx.fillStyle = "#17213c";
+                        snakeCtx.beginPath();
+                        snakeCtx.arc(
+                            eye.x + snakeDirection.x * 1.2,
+                            eye.y + snakeDirection.y * 1.2,
+                            1.6,
+                            0,
+                            Math.PI * 2
+                        );
+                        snakeCtx.fill();
+                    }
+                }
+            }
+
+            function placeSnakeFood() {
+                const openCells = [];
+                for (let y = 0; y < snakeRows; y += 1) {
+                    for (let x = 0; x < snakeColumns; x += 1) {
+                        if (!snake.some((segment) => segment.x === x && segment.y === y)) {
+                            openCells.push({ x, y });
+                        }
+                    }
+                }
+                snakeFood = openCells[Math.floor(Math.random() * openCells.length)] || null;
+            }
+
+            function finishSnakeGame() {
+                snakeRunning = false;
+                cancelAnimationFrame(snakeAnimationFrame);
+                document.getElementById("hearts-time").textContent = "Fin";
+                document.getElementById("hearts-status").textContent = `¡Te chocaste! Comiste ${heartsCount} corazones.`;
+                document.getElementById("hearts-start").textContent = "Jugar de nuevo";
+                drawSnake();
+            }
+
+            function updateSnake(time) {
+                if (!snakeRunning) return;
+                snakeAccumulator += Math.min(time - snakeLastTime, 250);
+                snakeLastTime = time;
+
+                while (snakeAccumulator >= snakeStep && snakeRunning) {
+                    snakeDirection = nextSnakeDirection;
+                    const head = snake[0];
+                    const nextHead = {
+                        x: head.x + snakeDirection.x,
+                        y: head.y + snakeDirection.y
+                    };
+                    const eatsHeart = snakeFood && nextHead.x === snakeFood.x && nextHead.y === snakeFood.y;
+                    const bodyToCheck = eatsHeart ? snake : snake.slice(0, -1);
+                    const hitWall = nextHead.x < 0 || nextHead.x >= snakeColumns ||
+                        nextHead.y < 0 || nextHead.y >= snakeRows;
+                    const hitBody = bodyToCheck.some((segment) => segment.x === nextHead.x && segment.y === nextHead.y);
+
+                    if (hitWall || hitBody) {
+                        finishSnakeGame();
+                        break;
+                    }
+
+                    snake.unshift(nextHead);
+                    if (eatsHeart) {
+                        heartsCount += 1;
+                        document.getElementById("hearts-score").textContent = String(heartsCount);
+                        if (heartsCount >= snakeVictoryTarget) {
+                            snakeRunning = false;
+                            document.getElementById("hearts-time").textContent = "¡Victoria!";
+                            document.getElementById("hearts-status").textContent = "¡Llegaste a 40 corazones!";
+                            document.getElementById("hearts-start").textContent = "Jugar de nuevo";
+                            cancelAnimationFrame(snakeAnimationFrame);
+                            drawSnake();
+                            showReunion("¡Comiste 40 corazones sin perder! Ahora la serpiente puede reunirse con su pareja.", "snake");
+                            return;
+                        }
+                        document.getElementById("hearts-status").textContent = "¡Ñam! La serpiente creció. Sigue comiendo corazones.";
+                        placeSnakeFood();
+                    } else {
+                        snake.pop();
+                    }
+                    snakeAccumulator -= snakeStep;
+                }
+
+                drawSnake();
+                if (snakeRunning) snakeAnimationFrame = requestAnimationFrame(updateSnake);
+            }
+
+            function startSnake() {
+                cancelAnimationFrame(snakeAnimationFrame);
+                resetSnake();
+                snakeRunning = true;
+                snakeAccumulator = 0;
+                snakeDirection = { x: 1, y: 0 };
+                nextSnakeDirection = { x: 1, y: 0 };
+                document.getElementById("hearts-score").textContent = "0";
+                document.getElementById("hearts-time").textContent = "Jugando";
+                document.getElementById("hearts-status").textContent = "¡Come corazones y evita chocarte!";
+                document.getElementById("hearts-start").textContent = "Reiniciar";
+                startMusic();
+                snakeLastTime = performance.now();
+                snakeAnimationFrame = requestAnimationFrame(updateSnake);
+            }
+
+            function changeSnakeDirection(direction) {
+                if (!snakeRunning ||
+                    (direction.x === -nextSnakeDirection.x && direction.y === -nextSnakeDirection.y)) return;
+                nextSnakeDirection = direction;
+            }
+
+            function resizeCanvas() {
+                const pixelRatio = window.devicePixelRatio || 1;
+                const bounds = canvas.getBoundingClientRect();
+                canvas.width = Math.round(bounds.width * pixelRatio);
+                canvas.height = Math.round(bounds.height * pixelRatio);
+                ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+                draw();
+            }
+
+            function drawBackground() {
+                const sky = ctx.createLinearGradient(0, 0, 0, height);
+                sky.addColorStop(0, "#70c9f5");
+                sky.addColorStop(0.58, "#c7efff");
+                sky.addColorStop(1, "#e7f7d0");
+                ctx.fillStyle = sky;
+                ctx.fillRect(0, 0, width, height);
+
+                ctx.fillStyle = "rgb(255 231 145 / 78%)";
+                ctx.beginPath();
+                ctx.arc(680, 72, 35, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = "rgb(255 255 255 / 82%)";
+                for (const [x, y, size] of [[130, 77, 1], [355, 112, 0.8], [548, 58, 0.7]]) {
+                    ctx.beginPath();
+                    ctx.arc(x, y, 22 * size, Math.PI * 0.9, Math.PI * 2.1);
+                    ctx.arc(x + 24 * size, y - 9 * size, 27 * size, Math.PI, Math.PI * 2.1);
+                    ctx.arc(x + 51 * size, y, 19 * size, Math.PI * 1.9, Math.PI * 0.1);
+                    ctx.fill();
+                }
+
+                ctx.fillStyle = "#87c96e";
+                ctx.beginPath();
+                ctx.moveTo(0, 205);
+                ctx.bezierCurveTo(120, 166, 201, 202, 302, 187);
+                ctx.bezierCurveTo(429, 162, 497, 199, 588, 177);
+                ctx.bezierCurveTo(674, 159, 740, 183, 800, 165);
+                ctx.lineTo(800, 450);
+                ctx.lineTo(0, 450);
+                ctx.fill();
+
+                ctx.fillStyle = "#70b95a";
+                ctx.beginPath();
+                ctx.moveTo(0, 247);
+                ctx.bezierCurveTo(152, 214, 235, 250, 356, 225);
+                ctx.bezierCurveTo(522, 195, 660, 240, 800, 207);
+                ctx.lineTo(800, 450);
+                ctx.lineTo(0, 450);
+                ctx.fill();
+
+                for (const [treeX, treeY, size] of [[72, 207, 0.9], [155, 218, 0.65], [722, 203, 0.85], [775, 214, 0.6]]) {
+                    ctx.fillStyle = "#795435";
+                    ctx.fillRect(treeX - 5 * size, treeY - 30 * size, 10 * size, 38 * size);
+                    ctx.fillStyle = "#347b43";
+                    ctx.beginPath();
+                    ctx.arc(treeX, treeY - 38 * size, 21 * size, 0, Math.PI * 2);
+                    ctx.arc(treeX - 12 * size, treeY - 28 * size, 15 * size, 0, Math.PI * 2);
+                    ctx.arc(treeX + 13 * size, treeY - 27 * size, 16 * size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.fillStyle = "#a9a39a";
+                ctx.beginPath();
+                ctx.moveTo(210, 450);
+                ctx.lineTo(316, 205);
+                ctx.lineTo(484, 205);
+                ctx.lineTo(590, 450);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.strokeStyle = "#e7dbb7";
+                ctx.lineWidth = 6;
+                ctx.beginPath();
+                ctx.moveTo(210, 450);
+                ctx.lineTo(316, 205);
+                ctx.moveTo(590, 450);
+                ctx.lineTo(484, 205);
+                ctx.stroke();
+
+                ctx.strokeStyle = "rgb(255 244 206 / 76%)";
+                ctx.lineWidth = 3;
+                ctx.setLineDash([18, 19]);
+                ctx.lineDashOffset = -elapsed * 0.65;
+                ctx.beginPath();
+                ctx.moveTo(373, 215);
+                ctx.lineTo(337, 450);
+                ctx.moveTo(427, 215);
+                ctx.lineTo(463, 450);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                ctx.fillStyle = "rgb(255 255 255 / 60%)";
+                for (let i = 0; i < 28; i += 1) {
+                    const x = (i * 137 + 29) % width;
+                    const y = 273 + ((i * 47 + elapsed * (0.014 + i % 3 * 0.004)) % 172);
+                    if ((x < 205 || x > 595) && !(x > 65 && x < 166 && y > 188 && y < 235) && !(x > 700 && y > 185 && y < 235)) {
+                        ctx.beginPath();
+                        ctx.ellipse(x, y, 2, 4, 0.5, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+            }
+
+            function drawRock(rock) {
+                ctx.save();
+                ctx.translate(rock.x, rock.y);
+                ctx.rotate(rock.rotation);
+                ctx.fillStyle = "#807d94";
+                ctx.strokeStyle = "#c0b9d1";
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(-rock.size * 0.85, rock.size * 0.35);
+                ctx.lineTo(-rock.size * 0.7, -rock.size * 0.4);
+                ctx.lineTo(-rock.size * 0.15, -rock.size * 0.9);
+                ctx.lineTo(rock.size * 0.5, -rock.size * 0.72);
+                ctx.lineTo(rock.size * 0.9, -rock.size * 0.08);
+                ctx.lineTo(rock.size * 0.62, rock.size * 0.68);
+                ctx.lineTo(-rock.size * 0.18, rock.size * 0.86);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = "rgb(255 255 255 / 20%)";
+                ctx.beginPath();
+                ctx.arc(-rock.size * 0.2, -rock.size * 0.25, rock.size * 0.17, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function drawPlayer() {
+                const running = state === "running";
+                const x = playerX;
+                const y = playerY;
+                const bob = running ? Math.sin(elapsed * 0.018) * 3 : 0;
+
+                ctx.fillStyle = "rgb(0 0 0 / 25%)";
+                ctx.beginPath();
+                ctx.ellipse(x, y + 34, 20, 6, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (charactersImage.complete && charactersImage.naturalWidth) {
+                    ctx.save();
+                    ctx.translate(x, bob);
+                    ctx.beginPath();
+                    ctx.roundRect(-31, y - 61, 62, 120, 10);
+                    ctx.clip();
+                    ctx.fillStyle = "#e9d8b7";
+                    ctx.fillRect(-31, y - 61, 62, 120);
+                    ctx.drawImage(charactersImage, 175, 35, 385, 965, -31, y - 61, 62, 120);
+                    ctx.restore();
+                    ctx.strokeStyle = "#f3d996";
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.roundRect(x - 31, y - 61 + bob, 62, 120, 10);
+                    ctx.stroke();
+                    return;
+                }
+
+                ctx.strokeStyle = "#f4eaff";
+                ctx.lineWidth = 6;
+                ctx.lineCap = "round";
+                ctx.beginPath();
+                ctx.arc(x, y - 34, 11, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(x, y - 22);
+                ctx.lineTo(x, y + 8);
+                ctx.moveTo(x, y - 12);
+                ctx.lineTo(x - 15, y - 1);
+                ctx.moveTo(x, y - 12);
+                ctx.lineTo(x + 15, y - 1);
+                ctx.moveTo(x, y + 8);
+                ctx.lineTo(x - 12 + bob * 3, y + 30);
+                ctx.moveTo(x, y + 8);
+                ctx.lineTo(x + 12 - bob * 3, y + 30);
+                ctx.stroke();
+            }
+
+            function drawHeart(x, y, size, color) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.scale(size / 20, size / 20);
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.moveTo(0, 7);
+                ctx.bezierCurveTo(-20, -5, -10, -17, 0, -8);
+                ctx.bezierCurveTo(10, -17, 20, -5, 0, 7);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function drawKissingCharacter(x, ground, color, direction) {
+                const headX = x + direction * 11;
+                const headY = ground - 83;
+
+                ctx.save();
+                ctx.lineCap = "round";
+                ctx.lineJoin = "round";
+                ctx.lineWidth = 7;
+                ctx.strokeStyle = color;
+
+                ctx.beginPath();
+                ctx.arc(headX, headY, 15, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.arc(headX - direction * 4, headY - 11, 5, Math.PI, Math.PI * 2);
+                ctx.lineTo(headX + direction * 9, headY - 8);
+                ctx.quadraticCurveTo(headX, headY - 18, headX - direction * 4, headY - 11);
+                ctx.fill();
+
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(headX + direction * 4, headY + 1);
+                ctx.quadraticCurveTo(headX + direction * 7, headY + 4, headX + direction * 10, headY + 1);
+                ctx.stroke();
+
+                ctx.lineWidth = 7;
+                ctx.beginPath();
+                ctx.moveTo(x, ground - 67);
+                ctx.lineTo(x, ground - 27);
+                ctx.moveTo(x, ground - 56);
+                ctx.lineTo(x - direction * 18, ground - 40);
+                ctx.lineTo(x + direction * 13, ground - 33);
+                ctx.moveTo(x, ground - 56);
+                ctx.lineTo(x + direction * 8, ground - 42);
+                ctx.lineTo(x + direction * 23, ground - 34);
+                ctx.moveTo(x, ground - 27);
+                ctx.lineTo(x - 11, ground - 2);
+                ctx.moveTo(x, ground - 27);
+                ctx.lineTo(x + 11, ground - 2);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            function drawVictoryScene() {
+                ctx.fillStyle = "rgb(255 221 247 / 35%)";
+                ctx.beginPath();
+                ctx.ellipse(width / 2, 389, 100, 13, 0, 0, Math.PI * 2);
+                ctx.fill();
+                drawHeart(360, 266, 24, "#ff88c8");
+                drawHeart(447, 250, 18, "#ffc4e6");
+                drawHeart(400, 276, 19, "#ff5fae");
+                drawKissingCharacter(380, 385, "#ffe4a8", 1);
+                drawKissingCharacter(420, 385, "#b8ffcf", -1);
+            }
+
+            function drawRunnerVictoryScene() {
+                if (!runnerVictoryCtx) return;
+                const scene = runnerVictoryCtx;
+                const sky = scene.createLinearGradient(0, 0, 0, 450);
+                sky.addColorStop(0, "#272450");
+                sky.addColorStop(1, "#d28caa");
+                scene.fillStyle = sky;
+                scene.fillRect(0, 0, 800, 450);
+
+                scene.fillStyle = "rgb(255 238 193 / 80%)";
+                scene.beginPath();
+                scene.arc(680, 78, 34, 0, Math.PI * 2);
+                scene.fill();
+
+                for (const [starX, starY, size] of [[85, 68, 3], [180, 118, 2], [585, 63, 2], [730, 155, 2], [333, 72, 2]]) {
+                    scene.fillStyle = "#fff2cc";
+                    scene.beginPath();
+                    scene.arc(starX, starY, size, 0, Math.PI * 2);
+                    scene.fill();
+                }
+
+                scene.fillStyle = "#394064";
+                scene.fillRect(255, 235, 290, 145);
+                scene.fillRect(230, 205, 62, 175);
+                scene.fillRect(508, 205, 62, 175);
+                scene.fillRect(332, 175, 136, 205);
+                scene.fillStyle = "#574b72";
+                scene.beginPath();
+                scene.moveTo(220, 207);
+                scene.lineTo(261, 142);
+                scene.lineTo(302, 207);
+                scene.closePath();
+                scene.fill();
+                scene.beginPath();
+                scene.moveTo(498, 207);
+                scene.lineTo(539, 142);
+                scene.lineTo(580, 207);
+                scene.closePath();
+                scene.fill();
+                scene.beginPath();
+                scene.moveTo(321, 177);
+                scene.lineTo(400, 91);
+                scene.lineTo(479, 177);
+                scene.closePath();
+                scene.fill();
+
+                scene.fillStyle = "#f4d79a";
+                for (const [windowX, windowY] of [[251, 220], [529, 220], [364, 203], [430, 203], [304, 266], [480, 266]]) {
+                    scene.beginPath();
+                    scene.arc(windowX, windowY, 8, Math.PI, 0);
+                    scene.fillRect(windowX - 8, windowY, 16, 16);
+                    scene.fill();
+                }
+                scene.fillStyle = "#242441";
+                scene.beginPath();
+                scene.arc(400, 380, 36, Math.PI, 0);
+                scene.fillRect(364, 380, 72, 40);
+                scene.fill();
+
+                scene.fillStyle = "#52664f";
+                scene.fillRect(0, 380, 800, 70);
+                scene.fillStyle = "#75825b";
+                scene.beginPath();
+                scene.ellipse(400, 391, 270, 24, 0, 0, Math.PI * 2);
+                scene.fill();
+
+                if (charactersImage.complete && charactersImage.naturalWidth) {
+                    scene.fillStyle = "rgb(255 220 166 / 18%)";
+                    scene.beginPath();
+                    scene.arc(400, 286, 118, 0, Math.PI * 2);
+                    scene.fill();
+                    scene.drawImage(charactersImage, 175, 35, 385, 965, 282, 181, 100, 207);
+                    scene.drawImage(charactersImage, 1000, 35, 350, 955, 418, 181, 100, 207);
+                    scene.strokeStyle = "#f3d996";
+                    scene.lineWidth = 3;
+                    scene.strokeRect(282, 181, 100, 207);
+                    scene.strokeRect(418, 181, 100, 207);
+                }
+
+                scene.fillStyle = "#ff8dbd";
+                scene.beginPath();
+                scene.moveTo(400, 155);
+                scene.bezierCurveTo(378, 137, 383, 120, 400, 137);
+                scene.bezierCurveTo(417, 120, 422, 137, 400, 155);
+                scene.fill();
+            }
+
+            function draw() {
+                if (!ctx || !canvas.width || !canvas.height) return;
+                drawBackground();
+                if (state === "won") {
+                    drawVictoryScene();
+                } else {
+                    obstacles.forEach(drawRock);
+                    drawPlayer();
+                }
+            }
+
+            function spawnObstacle() {
+                const lane = Math.floor(Math.random() * lanes.length);
+                obstacles.push({
+                    lane,
+                    x: lanes[lane],
+                    y: 205,
+                    size: 15 + Math.random() * 5,
+                    rotation: Math.random() * Math.PI
+                });
+            }
+
+            function finishGame() {
+                state = "over";
+                cancelAnimationFrame(animationFrame);
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestScoreLabel.textContent = `${bestScore}`;
+                    localStorage.setItem(bestScoreKey, String(bestScore));
+                }
+                overlay.classList.remove("is-victory");
+                overlayTitle.textContent = "¡Te chocaste con una roca!";
+                overlayMessage.textContent = `Conseguiste ${score} puntos. ¿Intentamos otra vez?`;
+                startButton.textContent = "Volver a jugar";
+                overlay.querySelector(".overlay-menu-button").classList.add("is-visible");
+                overlay.classList.remove("is-hidden");
+            }
+
+            function finishChallenge() {
+                state = "won";
+                cancelAnimationFrame(animationFrame);
+                obstacles = [];
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestScoreLabel.textContent = `${bestScore}`;
+                    localStorage.setItem(bestScoreKey, String(bestScore));
+                }
+                overlay.classList.add("is-hidden");
+                showReunion("¡Llegaste a 1500 puntos! Artemis encontró a la princesa Karen y se reunieron frente al castillo.", "runner");
+            }
+
+            function update(time) {
+                if (state !== "running") return;
+                const delta = Math.min(time - lastTime, 40);
+                lastTime = time;
+                elapsed += delta;
+                score = Math.floor(elapsed / 100);
+                scoreLabel.textContent = `${score}`;
+                if (score >= winningScore) {
+                    finishChallenge();
+                    draw();
+                    return;
+                }
+                const speed = 0.17;
+                playerX += (lanes[playerLane] - playerX) * Math.min(delta * 0.012, 1);
+
+                spawnTimer += delta;
+                if (spawnTimer > Math.max(1400, 1800 - score * 0.08)) {
+                    spawnObstacle();
+                    spawnTimer = 0;
+                }
+
+                obstacles = obstacles.filter((rock) => rock.y < height + 40);
+                for (const rock of obstacles) {
+                    rock.y += speed * delta;
+                    rock.rotation += delta * 0.001;
+                    if (rock.lane === playerLane && Math.abs(rock.y - playerY) < 33) {
+                        finishGame();
+                        draw();
+                        return;
+                    }
+                }
+
+                draw();
+                animationFrame = requestAnimationFrame(update);
+            }
+
+            function startGame() {
+                cancelAnimationFrame(animationFrame);
+                score = 0;
+                elapsed = 0;
+                spawnTimer = 0;
+                playerLane = 1;
+                playerX = lanes[playerLane];
+                obstacles = [];
+                scoreLabel.textContent = "0";
+                state = "running";
+                overlay.querySelector(".overlay-menu-button").classList.remove("is-visible");
+                overlay.classList.remove("is-victory");
+                overlay.classList.add("is-hidden");
+                startMusic();
+                lastTime = performance.now();
+                animationFrame = requestAnimationFrame(update);
+            }
+
+            function movePlayer(direction) {
+                if (state !== "running") return;
+                playerLane = Math.max(0, Math.min(lanes.length - 1, playerLane + direction));
+            }
+
+            document.addEventListener("keydown", (event) => {
+                if (["runner", "hearts"].includes(activeGame) &&
+                    ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "a", "A", "d", "D", "w", "W", "s", "S", " "].includes(event.key)) {
+                    event.preventDefault();
+                }
+                if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") {
+                    if (activeGame === "runner") movePlayer(-1);
+                    if (activeGame === "hearts") changeSnakeDirection({ x: -1, y: 0 });
+                }
+                if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") {
+                    if (activeGame === "runner") movePlayer(1);
+                    if (activeGame === "hearts") changeSnakeDirection({ x: 1, y: 0 });
+                }
+                if ((event.key === "ArrowUp" || event.key.toLowerCase() === "w") && activeGame === "hearts") {
+                    changeSnakeDirection({ x: 0, y: -1 });
+                }
+                if ((event.key === "ArrowDown" || event.key.toLowerCase() === "s") && activeGame === "hearts") {
+                    changeSnakeDirection({ x: 0, y: 1 });
+                }
+                if (activeGame === "runner" && (event.key === "Enter" || event.key === " ") && state !== "running") startGame();
+                if (activeGame === "hearts" && (event.key === "Enter" || event.key === " ") && !snakeRunning) startSnake();
+            });
+
+            document.querySelectorAll(".game-choice").forEach((button) => {
+                button.addEventListener("click", () => openGame(button.dataset.game));
+            });
+            document.querySelectorAll("[data-menu]").forEach((button) => {
+                button.addEventListener("click", returnToMenu);
+            });
+            document.getElementById("reunion-menu").addEventListener("click", returnToMenu);
+            document.getElementById("reunion-replay").addEventListener("click", replayActiveGame);
+            startButton.addEventListener("click", startGame);
+            document.getElementById("left-button").addEventListener("click", () => movePlayer(-1));
+            document.getElementById("right-button").addEventListener("click", () => movePlayer(1));
+            document.getElementById("memory-restart").addEventListener("click", startMemory);
+            document.getElementById("hearts-start").addEventListener("click", startSnake);
+            document.getElementById("snake-up").addEventListener("click", () => changeSnakeDirection({ x: 0, y: -1 }));
+            document.getElementById("snake-left").addEventListener("click", () => changeSnakeDirection({ x: -1, y: 0 }));
+            document.getElementById("snake-down").addEventListener("click", () => changeSnakeDirection({ x: 0, y: 1 }));
+            document.getElementById("snake-right").addEventListener("click", () => changeSnakeDirection({ x: 1, y: 0 }));
+            musicToggle.addEventListener("click", () => {
+                music.muted = !music.muted;
+                musicToggle.setAttribute("aria-pressed", String(!music.muted));
+                musicToggle.textContent = music.muted ? "♫ Música silenciada" : "♫ Música activada";
+                if (music.muted) {
+                    musicStatus.textContent = "Música silenciada.";
+                } else if (music.paused) {
+                    musicStatus.textContent = "La música empezará al jugar.";
+                } else {
+                    musicStatus.textContent = "La música está sonando en bucle.";
+                }
+            });
+            music.addEventListener("error", () => {
+                musicStatus.textContent = "No se pudo cargar la música. Revisa que los archivos estén disponibles.";
+            });
+            music.addEventListener("ended", () => {
+                currentTrackIndex = (currentTrackIndex + 1) % musicPlaylist.length;
+                music.src = musicPlaylist[currentTrackIndex];
+                startMusic();
+            });
+            window.addEventListener("resize", resizeCanvas);
+            window.addEventListener("resize", () => {
+                if (activeGame === "hearts") resizeSnakeCanvas();
+            });
+            resizeCanvas();
+        })();
+    </script>
+</body>
+</html>

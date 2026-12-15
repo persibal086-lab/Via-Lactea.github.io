@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi vida | Via-Lactea</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        if (sessionStorage.getItem("via-lactea-extra-access") !== "granted") {
+            window.location.replace("index.html");
+        }
+    </script>
+</head>
+<body>
+    <video class="background-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+        <source src="videos/Galaxia2.mp4" type="video/mp4">
+    </video>
+    <div class="rain-effect" aria-hidden="true"></div>
+    <div class="extra-photo-wall" id="extra-photo-wall" aria-hidden="true"></div>
+    <main class="home extra-page">
+        <a class="button" href="index.html" data-home-link>← Volver al inicio</a>
+        <h1>Mi vida</h1>
+        <article class="personal-message" aria-labelledby="letter-title">
+            <h2 id="letter-title">Hola, Karen</h2>
+            <p>Quizás a esto solo tengas acceso tú, porque te amo mucho. Quizás nadie jamás vea esta página, pero tengo la ilusión de que, dentro de varios años, cuando al fin podamos estar juntos o quizá alguno de los dos no esté, pueda dejarte la siguiente página, que no es más que una carta de amor que te dejo y que perdurará para toda la eternidad.</p>
+            <p>Quizás no sea algo común ni mucho menos modesto, pero está hecho con mucho cariño, porque cuando alguien ponga en duda nuestro amor o estemos discutiendo, esta página será prueba indiscutible de que te amo y estoy enamorado de ti, pues en mi vida había conocido a alguien como tú. Por eso esta sección se llama Mi vida, porque mi vida entera eres tú; tú eres la que me da vida y le dará vida a esta página.</p>
+            <p class="letter-signature">ATT: Samuel</p>
+        </article>
+        <audio id="background-music" preload="none" aria-label="Green Day - Boulevard of Broken Dreams">
+            <source src="musicas/Green Day - Boulevard Of Broken Dreams [Official Music Video] [4K Upgrade] - Green Day.mp3" type="audio/mpeg">
+        </audio>
+    </main>
+    <script src="background-music.js" defer></script>
+    <script src="extra-navigation.js" defer></script>
+    <script src="extra-photo-wall.js" defer></script>
+</body>
+</html>

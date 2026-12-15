@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibliografía | Via-Lactea</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        if (sessionStorage.getItem("via-lactea-extra-access") !== "granted") {
+            window.location.replace("index.html");
+        }
+    </script>
+</head>
+<body>
+    <video class="background-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+        <source src="videos/Galaxia2.mp4" type="video/mp4">
+    </video>
+    <div class="rain-effect" aria-hidden="true"></div>
+    <div class="extra-photo-wall" id="extra-photo-wall" aria-hidden="true"></div>
+    <main class="home extra-page">
+        <a class="button" href="index.html" data-home-link>← Volver al inicio</a>
+        <h1>Bibliografía</h1>
+        <article class="book-review" aria-labelledby="boulevard-title">
+            <h2 id="boulevard-title">Boulevard</h2>
+            <p>Boulevard no es el típico libro romántico que lees pensando únicamente en si los protagonistas acabarán juntos. Lo que más me llamó la atención fue cómo te hace encariñarte con personajes que están rotos de formas distintas. Mientras lees, sientes que una parte de ti quiere disfrutar de los momentos bonitos, pero otra parte sabe que hay algo más profundo ocurriendo debajo de la superficie.</p>
+            <p>Lo que me enganchó fue esa sensación constante de querer seguir leyendo porque ves cómo dos personas empiezan a influirse mutuamente. Hay momentos tiernos que te hacen sonreír como un tonto, pero también otros que te dejan pensando. No es una historia que idealice el amor; más bien te hace preguntarte hasta qué punto una persona puede ayudar a otra cuando está pasando por dificultades.</p>
+            <p>A medida que avanzas, empiezas a sentir que conoces a los personajes. Celebras sus pequeños logros, te enfadas con algunas decisiones y, sin darte cuenta, acabas emocionalmente involucrado. Es de esos libros donde no sólo sigues una historia, sino que acompañas a los personajes mientras intentan entenderse a sí mismos.</p>
+            <p>Lo que más recuerdo no es una escena concreta, sino la sensación que deja. Habla del amor, sí, pero también de las heridas que cargamos, de la esperanza, de las segundas oportunidades y de que, a veces, querer mucho a alguien no siempre significa que todo vaya a ser sencillo.</p>
+            <p>Al cerrarlo, sentí que había leído una historia juvenil, pero con emociones bastante reales. De esas que te hacen subrayar frases, quedarte mirando una página unos segundos más de la cuenta y pensar en los personajes incluso después de dejar el libro en la estantería.</p>
+        </article>
+        <audio id="background-music" preload="none" aria-label="Green Day - Boulevard of Broken Dreams">
+            <source src="musicas/Green Day - Boulevard Of Broken Dreams [Official Music Video] [4K Upgrade] - Green Day.mp3" type="audio/mpeg">
+        </audio>
+    </main>
+    <script src="background-music.js" defer></script>
+    <script src="extra-navigation.js" defer></script>
+    <script src="extra-photo-wall.js" defer></script>
+</body>
+</html>
